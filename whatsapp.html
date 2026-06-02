@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>WhatsApp Web</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #e5ddd5; /* Color de fondo típico de WA */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .chat-container {
+            width: 400px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Cabecera del chat */
+        .chat-header {
+            background-color: #075e54;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            background-color: #ccc;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        /* Área de mensajes (CORREGIDA CON SCROLL) */
+        .chat-body {
+            background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png'); /* Fondo clásico de doodles */
+            padding: 20px;
+            height: 550px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-y: auto; /* <--- ESTO EVITA QUE SE CORTE EL TEXTO Y CORRE EL SCROLL */
+        }
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 15px;
+            line-height: 1.4;
+            position: relative;
+        }
+        .msg-received {
+            background-color: #ffffff;
+            align-self: flex-start;
+            border-top-left-radius: 0;
+        }
+        .msg-time {
+            font-size: 11px;
+            color: #999;
+            text-align: right;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .chat-image {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* Botón de acción (La trampa) */
+        .phishing-action {
+            margin-top: 15px;
+            text-align: center;
+        }
+        .btn-transferir {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        .btn-transferir:hover { background-color: #1ebe5d; }
+        
+        .hidden { display: none !important; }
+
+        /* Pantalla de revelación */
+        .hacked-screen {
+            padding: 30px;
+            text-align: center;
+            background: #222;
+            color: white;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container" id="chat-ui">
+        <div class="chat-header">
+            <img src="images/perfil.png" alt="Perfil" class="profile-pic">
+            <div>
+                + 53 345 234 4520
+                <div style="font-size: 12px; font-weight: normal;">en línea</div>
+            </div>
+        </div>
+
+        <div class="chat-body">
+            <div class="message msg-received">
+                Ola Soy messi, necesito que me prestes dinero unos 500
+                para pagar el taxi por favor
+                el cristiano no me quiso prestar...
+                <span class="msg-time">14:05</span>
+            </div>
+
+            <div class="message msg-received">
+                mira si soy yo
+                <span class="msg-time">14:05</span>
+            </div>
+
+            <div class="message msg-received">
+                <img src="images/messiyronaldo.png" class="chat-image" alt="Prueba de identidad">
+                <span class="msg-time">14:05</span>
+            </div>
+
+            <div class="message msg-received">
+                <div style="display: flex; align-items: center; gap: 10px; background: #f0f0f0; padding: 10px; border-radius: 10px;">
+                    <span style="font-size: 20px;">🎤</span>
+                    <audio controls>
+                        <source src="messi.mp3" type="audio/mpeg">
+                        Tu navegador no soporta el elemento de audio.
+                    </audio>
+                </div>
+                <span class="msg-time">14:06</span>
+            </div>
+
+            <div class="message msg-received">
+                Oxxo Pay: <strong>4152 3134 5678 9012</strong><br>
+                <span class="msg-time">14:06</span>
+            </div>
+
+            <div class="phishing-action">
+                <button class="btn-transferir" onclick="caerEnTrampa()">Hacer transferencia SPEI / Oxxo</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="hacked-screen" class="chat-container hidden hacked-screen">
+        <h2 style="color: #ff4d4d;">¡CLONACIÓN POR IA DETECTADA!</h2>
+        <p>Acabas de enviarle dinero a un estafador.</p>
+        <hr style="border-color: #444; width: 100%;">
+        <p style="text-align: left; font-size: 15px;">
+            <strong>¿Cómo lo hicieron?</strong><br><br>
+            🤖 <strong>Texto:</strong> Usaron IA (como ChatGPT) para analizar cómo escribe tu amigo en redes sociales y copiar su estilo.<br><br>
+            🎙️ <strong>Audio:</strong> Usaron un clip de sus cuentas para clonar su voz perfectamente pidiendo dinero.
+        </p>
+        <button class="btn-transferir" style="background-color: #555;" onclick="location.reload()">Regresar al mundo real</button>
+    </div>
+
+    <script>
+        function caerEnTrampa() {
+            document.getElementById('chat-ui').classList.add('hidden');
+            document.getElementById('hacked-screen').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>

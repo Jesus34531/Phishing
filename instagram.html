@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Instagram - Iniciar sesión</title>
+    <style>
+        body { font-family: sans-serif; background: #fafafa; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: white; border: 1px solid #dbdbdb; padding: 40px; width: 300px; text-align: center; }
+        .hidden { display: none; }
+        input { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #dbdbdb; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #0095f6; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        
+        /* --- ESTILOS PARA LA IMAGEN --- */
+        .logo {
+            display: block;
+            margin: 0 auto 20px auto;
+            width: 175px;
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* Estilo para el mensaje de error */
+        #error-msg {
+            color: red;
+            font-size: 12px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-form" class="box">
+        <p> Hubo un acceso a tu cuenta desde Moscú Rusia, por favor inicia secion con tu cuenta </p>
+        <p> !Urgente¡ </p>
+        <img src="images/insta.png" alt="Logo de Instagram" class="logo">
+        
+        <input type="text" id="user" placeholder="Teléfono, usuario o correo">
+        <input type="password" id="pass" placeholder="Contraseña">
+        <button onclick="hackear()">Iniciar sesión</button>
+        <p id="error-msg">Contraseña incorrecta. Inténtalo de nuevo.</p>
+    </div>
+
+    <div id="hacked-screen" class="box hidden">
+        <h2 style="color: red;">¡SIMULACIÓN DE PHISHING!</h2>
+        <p>Has sido "hackeado" en este ejercicio escolar.</p>
+        <p>Tu dirección IP detectada fue: <span id="ip-display"></span></p>
+        <hr>
+        <p><strong>¿Por qué caíste?</strong></p>
+        <ul style="text-align: left; font-size: 14px;">
+            <li>No revisaste la URL del navegador.</li>
+            <li>El diseño parecía legítimo.</li>
+            <li>Actuaste por impulso.</li>
+        </ul>
+        <button onclick="location.reload()">Entendido, reiniciar</button>
+    </div>
+
+    <script>
+        // Obtener IP del usuario
+        fetch('https://api.ipify.org?format=json')
+            .then(res => res.json())
+            .then(data => document.getElementById('ip-display').innerText = data.ip);
+
+        function hackear() {
+            // Capturamos el valor que el usuario escribió en la contraseña
+            const inputPassword = document.getElementById('pass').value;
+            
+            // Definimos la contraseña segura requerida
+            const passwordSegura = "C1b3rS3gur1d4d_2026!";
+
+            // Verificamos si la contraseña ingresada es la correcta
+            if (inputPassword === passwordSegura) {
+                // Si es correcta, mostramos la pantalla de "hackeo"
+                document.getElementById('login-form').classList.add('hidden');
+                document.getElementById('hacked-screen').classList.remove('hidden');
+                console.log("¡SIMULACIÓN! Los datos no se guardaron en ningún servidor.");
+            } else {
+                // Si es incorrecta, mostramos un mensaje de error simulado
+                document.getElementById('error-msg').style.display = 'block';
+                // Borramos el campo de contraseña para que lo intente de nuevo
+                document.getElementById('pass').value = '';
+            }
+        }
+    </script>
+</body>
+</html>

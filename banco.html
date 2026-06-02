@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Banco MexiPlata - Banca en Linia</title> <style>
+        /* Estilos intencionalmente feos y poco profesionales */
+        body { 
+            font-family: 'Courier New', Courier, monospace; /* Fuente rara para un banco */
+            background-color: #0a2342; 
+            color: white; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        .banco-box { 
+            background: #ffffff; 
+            color: black;
+            border: 5px solid #ff0000; /* Borde rojo de alerta, poco común en bancos */
+            padding: 30px; 
+            width: 320px; 
+            text-align: center; 
+            border-radius: 10px;
+            box-shadow: 10px 10px 5px rgba(0,0,0,0.5);
+        }
+        .hidden { display: none; }
+        
+        .logo-falso {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0a2342;
+            margin-bottom: 5px;
+            font-family: "Comic Sans MS", cursive; /* Letra cero profesional */
+        }
+
+        .urgencia {
+            background-color: #ffff00;
+            color: red;
+            padding: 5px;
+            font-weight: bold;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 8px 0; 
+            border: 2px solid #000; /* Bordes toscos */
+            box-sizing: border-box; 
+            font-size: 16px;
+        }
+
+        /* Botón con contraste horrible */
+        button { 
+            width: 100%; 
+            padding: 15px; 
+            background: #ff0000; 
+            color: #ffff00; 
+            font-size: 18px;
+            font-weight: bold;
+            border: 3px dashed #000; 
+            cursor: pointer; 
+            margin-top: 15px; 
+        }
+
+        .footer-falso {
+            font-size: 10px;
+            color: gray;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bank-form" class="banco-box">
+        <div class="logo-falso">🏦 BANCO MEXIPLATA</div>
+        <h2 style="color: darkred; margin-top: 5px;">Validación de Targeta</h2> <p class="urgencia">¡ATENCIÓN! Tienes una tranferencia de $5,500.00 MXN retenida.</p> <p style="font-size: 13px;">Ingresa tus datos de segurida para recivir tu dinero hoy mismo.</p> <form onsubmit="robarDatos(event)">
+            <input type="text" placeholder="Número de su Targeta (16 dígitos)" required>
+            <input type="text" placeholder="Fecha de Vencimiento (MM/AA)" required>
+            <input type="number" placeholder="Código CVV (Atrás)" required>
+            <input type="password" placeholder="Su NIP secreto del cajero" required>
+            
+            <button type="submit">¡VALIDAR AHORA MISMO!</button>
+        </form>
+
+        <div class="footer-falso">
+            © Copyright 2009 Banco Mexiplata S.A. de C.V. Todos los derechos. <br>
+            Sitio 100% seguro y sin virus.
+        </div>
+    </div>
+
+    <div id="hacked-screen" class="banco-box hidden">
+        <h2 style="color: red; font-family: sans-serif;">¡OTRA SIMULACIÓN!</h2>
+        <p style="font-family: sans-serif;">Si pusiste tus datos reales aquí, acabas de darle a un criminal acceso total a tu dinero.</p>
+        <hr>
+        <p style="font-family: sans-serif;"><strong>Regla de Oro Bancaria:</strong></p>
+        <p style="font-family: sans-serif; font-size: 14px; background: #eee; padding: 10px; border-radius: 5px;">
+            Nunca un banco te pedirá tu <strong>NIP</strong>, ni todos los datos de tu tarjeta en un mismo formulario solo para recibir dinero.
+        </p>
+        <button onclick="location.reload()" style="background: #0a2342; color: white; border: none; border-radius: 5px;">Entendido</button>
+    </div>
+
+    <script>
+        function robarDatos(evento) {
+            // Evitamos que la página se recargue al enviar el formulario
+            evento.preventDefault();
+            
+            // Ocultamos el formulario y mostramos el mensaje de simulación
+            document.getElementById('bank-form').classList.add('hidden');
+            document.getElementById('hacked-screen').classList.remove('hidden');
+            
+            console.log("¡SIMULACIÓN BANCARIA! Ningún dato financiero ha sido capturado.");
+        }
+    </script>
+</body>
+</html>
